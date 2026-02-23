@@ -1,0 +1,22 @@
+{
+  "name": "cyberpunk-portfolio",
+  "version": "1.0.0",
+  "description": "A dark cyberpunk personal portfolio",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./css/style.css -o ./output/style.css --watch",
+    "build": "npx tailwindcss -i ./css/style.css -o ./output/style.css --minify"
+  },
+  "keywords": [
+    "portfolio",
+    "cyberpunk",
+    "tailwind"
+  ],
+  "author": "Gemini",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.2"
+  }
+}

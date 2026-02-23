@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    /* Background Elements */
+    .scanline-overlay::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.2) 3px,
+            rgba(0, 0, 0, 0.2) 4px
+        );
+        opacity: 0.05;
+        pointer-events: none;
+        z-index: 9999;
+        animation: scanline 8s linear infinite;
+    }
+
+    .circuit-bg {
+        background-color: theme('colors.base');
+        background-image: radial-gradient(theme('colors.purple-mid') 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    /* Neon Border Wrapper */
+    .neon-border {
+        position: relative;
+        overflow: hidden;
+    }
+    .neon-border::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 2px;
+        border-radius: inherit;
+        background: linear-gradient(45deg, theme('colors.purple-soft'), theme('colors.cyan-neo'), theme('colors.purple-dark'));
+        -webkit-mask: 
+            linear-gradient(#fff 0 0) content-box, 
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.6;
+        transition: opacity 0.3s ease;
+    }
+    .neon-border:hover::before {
+        opacity: 1;
+        box-shadow: 0 0 15px theme('colors.purple-soft');
+    }
+
+    /* Button Variants */
+    .btn-primary {
+        @apply font-display uppercase tracking-widest text-sm font-bold text-white relative overflow-hidden transition-all duration-300;
+        background: linear-gradient(135deg, theme('colors.purple-dark'), theme('colors.purple-soft'));
+        clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+        padding: 0.75rem 2rem;
+    }
+    .btn-primary:hover {
+        box-shadow: 0 0 20px theme('colors.purple-soft');
+        transform: translateY(-2px);
+    }
+    .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.5s;
+    }
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+    .btn-primary:active {
+        transform: scale(0.97);
+    }
+
+    .btn-secondary {
+        @apply font-display uppercase tracking-widest text-sm font-bold text-purple-soft relative transition-all duration-300;
+        background: transparent;
+        border: 1px solid theme('colors.purple-soft');
+        padding: 0.75rem 2rem;
+        clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+    }
+    .btn-secondary:hover {
+        background: rgba(192, 132, 252, 0.1);
+        box-shadow: 0 0 15px theme('colors.purple-soft');
+        text-shadow: 0 0 8px theme('colors.purple-soft');
+    }
+
+    .btn-ghost {
+        @apply font-mono text-sm text-text-muted relative transition-all duration-300;
+        background: transparent;
+        padding: 0.5rem 1rem;
+    }
+    .btn-ghost:hover {
+        @apply text-text-bright;
+    }
+    .btn-ghost::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: theme('colors.purple-soft');
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+    .btn-ghost:hover::after {
+        transform: scaleX(1);
+    }
+
+    .btn-icon {
+        @apply flex items-center justify-center w-10 h-10 text-purple-soft bg-surface border border-purple-soft transition-all duration-300;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    .btn-icon:hover {
+        @apply bg-purple-dark text-white transform scale-110;
+        box-shadow: 0 0 15px theme('colors.neon-purple');
+    }
+
+    .btn-danger {
+        @apply font-display uppercase tracking-widest text-xs font-bold text-white relative overflow-hidden transition-all duration-300;
+        background: linear-gradient(135deg, #7f1d1d, #ef4444);
+        clip-path: polygon(5px 0%, 100% 0%, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0% 100%, 0% 5px);
+        padding: 0.5rem 1rem;
+    }
+    .btn-danger:hover {
+        box-shadow: 0 0 15px #ef4444;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+        background: theme('colors.base');
+    }
+    ::-webkit-scrollbar-thumb {
+        background: theme('colors.purple-mid');
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: theme('colors.purple-soft');
+    }
+
+    /* Animations */
+    @keyframes glitch {
+        0%, 100% { transform: translate(0); }
+        33% { transform: translate(-5px, 2px); }
+        66% { transform: translate(5px, -2px); }
+    }
+    @keyframes scanline {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 100%; }
+    }
+}
